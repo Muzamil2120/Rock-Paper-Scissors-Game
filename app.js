@@ -133,26 +133,44 @@ const playGame = (userChoice) => {
 };
 
 const resetGame = () => {
+  // Reset scores and streak
   userScore = 0;
   compScore = 0;
   winStreak = 0;
-  gameHistory = [];
   
+  // Update UI
   userScorePara.innerText = userScore;
   compScorePara.innerText = compScore;
   winStreakPara.innerText = winStreak;
-  msg.innerText = "Make your choice!";
+  msg.innerText = "Game reset! Make your choice!";
   msg.className = "";
   
+  // Reset choice displays
   userChoiceDisplay.className = "choice-display";
   userChoiceDisplay.innerHTML = '<i class="fas fa-question"></i>';
   
   compChoiceDisplay.className = "choice-display";
   compChoiceDisplay.innerHTML = '<i class="fas fa-question"></i>';
   
-  updateHistoryDisplay();
+  // Show notification
+  showNotification("Game has been reset!");
 };
 
+const showNotification = (message) => {
+  const notification = document.createElement('div');
+  notification.className = 'notification';
+  notification.textContent = message;
+  document.body.appendChild(notification);
+  
+  setTimeout(() => {
+    notification.style.opacity = '0';
+    setTimeout(() => {
+      document.body.removeChild(notification);
+    }, 500);
+  }, 2000);
+};
+
+// Event listeners
 choices.forEach((choice) => {
   choice.addEventListener("click", () => {
     const userChoice = choice.getAttribute("data-choice");
@@ -174,3 +192,23 @@ historyBtn.addEventListener("click", () => {
 
 // Initialize history display
 updateHistoryDisplay();
+
+// Add notification styles
+const style = document.createElement('style');
+style.textContent = `
+  .notification {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 30px;
+    z-index: 1000;
+    transition: opacity 0.5s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 215, 0, 0.5);
+  }
+`;
+document.head.appendChild(style);
